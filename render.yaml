@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: configvault-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "5000"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CONFIG_ENCRYPTION_KEY
+        sync: false
+      - key: CLIENT_URL
+        sync: false
